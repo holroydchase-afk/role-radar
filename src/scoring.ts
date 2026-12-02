@@ -19,6 +19,8 @@
  *
  * ES module. scripts/build.mjs bundles it to build/scoring.js, a classic script that sets window.RoleRadarScoring. */
 
+import { preferredBonus } from "./requirements.ts";
+
 /** One value or a list of them, as YAML allows. */
 export type Many<T> = T | T[] | null | undefined;
 type Num = number | string | null | undefined;
@@ -45,6 +47,8 @@ export interface Criteria {
   company_stage?: { startup_penalty?: Num };
   values_fit?: { by_weight?: Record<string, string> };
   culture_fit?: { checks?: Many<CultureCheck>; bands?: { great?: number; good?: number; maybe?: number } };
+  /** Optional bonus for preferred (nice-to-have) items the candidate has; never a penalty. */
+  preferred_bonus?: { per_hit?: Num; max?: Num };
   scoring?: { min_score_to_add?: Num; digest_max_items?: Num; per_sector_cap?: Record<string, Num> };
   [key: string]: unknown;
 }
@@ -68,6 +72,8 @@ export interface Job {
   cultureChecks?: unknown;
   valuesFit?: StoredFit | null;
   cultureFit?: StoredFit | null;
+  /** Preferred items the candidate has (RR-REQ). Adds the preferred_bonus; preferred gaps never lower anything. */
+  preferredHits?: Many<string>;
   [key: string]: unknown;
 }
 
@@ -83,7 +89,9 @@ export interface DreamRule { id?: string; kind?: string; keywords?: Many<string>
 export interface DreamSpec { companies?: Many<string>; established_companies?: Many<string>; rules?: Many<DreamRule>;
   /** Never Dream, whatever else matches: a list of words and company names, or {keywords, companies}. Whole-word, case-insensitive. */
   exclude?: Many<string> | { keywords?: Many<string>; companies?: Many<string> } }
-export interface Parts { sector: number; fit: number; culture: number; comp: number; values: number; dream: number; stage: number }
+export interface Parts { sector: number; fit: number; culture: number; comp: number; values: number; dream: number; stage: number;
+  /** Only when criteria.yaml sets preferred_bonus. */
+  preferred?: number }
 export interface ScoreResult { score: number; raw: number; parts: Parts; sector: Sector; culture: Culture; valuesHit: string | null; dream: Dream | null }
 export interface Fit { rating: string; reason: string; source: "stored" | "computed" }
 export interface CultureHit extends CultureCheck { note: string }
@@ -285,7 +293,8 @@ export function scoreJob(job: Job, spec?: Criteria | null): ScoreResult {
     dream: dream ? Number(spec.dream_roles!.bonus ?? DREAM_BONUS) || 0 : 0,
     stage: lc(job.companyStage) === "startup" ? Number(spec.company_stage && spec.company_stage.startup_penalty) || 0 : 0,
   };
-  const raw = parts.sector + parts.fit + parts.culture + parts.comp + parts.values + parts.dream + parts.stage;
+  if (spec.preferred_bonus) parts.preferred = preferredBonus(arr(job.preferredHits), spec);
+  const raw = parts.sector + parts.fit + parts.culture + parts.comp + parts.values + parts.dream + parts.stage + (parts.preferred || 0);
   return { score: clamp(raw), raw, parts, sector, culture, valuesHit: values, dream };
 }
 
