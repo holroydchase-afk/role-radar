@@ -8,7 +8,7 @@ export interface ClassifiedGap { gap: string; kind: GapKind }
 export interface PreferredBonusSpec { preferred_bonus?: { per_hit?: number | string | null; max?: number | string | null } | null }
 
 const PREFERRED_HEAD = /preferred|nice[- ]to[- ]have|bonus|desired|\bpluses\b|\bplus\b/i;
-const REQUIRED_HEAD = /minimum|basic qualification|required|requirements?|must[- ]have|what you(?:'|’)?(?:ll)? (?:bring|need)|qualifications/i;
+const REQUIRED_HEAD = /essential|about you|who you are|we(?:'|’)re looking for|you(?:'|’)ll bring|minimum|basic qualification|required|requirements?|must[- ]have|what you(?:'|’)?(?:ll)? (?:bring|need)|qualifications/i;
 // A single bullet that marks itself optional, even under a required heading.
 const PREFERRED_ITEM = /\ba plus\b|\bpreferred\b|\bideally\b|nice[- ]to[- ]have|\bbonus\b/i;
 
@@ -34,7 +34,7 @@ const isHeadingLine = (l: string): boolean => {
 
 function kindOfHeading(h: string): "required" | "preferred" | "other" {
   if (PREFERRED_HEAD.test(h)) return "preferred";
-  if (/\bduties|responsibilit|about\b|benefit/i.test(h) && !/qualifications|requirements/i.test(h)) return "other";
+  if (/\bduties|responsibilit|about\b(?! you)|benefit/i.test(h) && !/qualifications|requirements/i.test(h)) return "other";
   return REQUIRED_HEAD.test(h) ? "required" : "other";
 }
 

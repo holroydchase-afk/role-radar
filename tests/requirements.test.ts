@@ -149,3 +149,16 @@ test("RR-REQ-14 benefits, sponsorship and EEO lines after a preferred list are n
   assert.deepEqual(s.preferred, ["Telehealth experience"]);
   assert.ok(!s.required.some((x) => /401K/.test(x)));
 });
+
+test("RR-REQ-15 Essential, About you, Who you are and We're looking for are required headings; Highly Desired is preferred", () => {
+  const t = [
+    "Essential Skills & Experience", "- 5+ years in product management", "- Bachelor's degree or equivalent practical experience",
+    "Highly Desired Skills & Experience", "- Experience in catalysis end markets",
+    "About you:", "- 7+ years of hands-on product management",
+    "Who You Are:", "- You have shipped ML ranking systems",
+    "We're looking for", "- Fluency with OpenTelemetry",
+  ].join("\n");
+  const s = R.splitRequirements(t);
+  assert.equal(s.required.length, 5);
+  assert.deepEqual(s.preferred, ["Experience in catalysis end markets"]);
+});
