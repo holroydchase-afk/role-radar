@@ -1,0 +1,11 @@
+{
+  "_note": "Demo fixture: Lever-shaped posting for a made-up company. Wording is paraphrased; not a real posting.",
+  "text": "Senior Technical Product Manager (AI Data Platform)",
+  "descriptionPlain": "Northwind Health is building a shared AI data platform. You will own its roadmap.",
+  "lists": [
+    { "text": "Primary Duties:", "content": "<li>Own the platform roadmap and backlog</li><li>Partner with data science and engineering teams</li>" },
+    { "text": "Minimum Qualifications:", "content": "<li>8+ years of product management experience</li><li>Working understanding of AI and ML concepts</li><li>Comfortable with Agile delivery and Jira</li><li>Familiar with APIs, DevOps, cloud and data engineering</li><li>Able to communicate tradeoffs clearly to stakeholders</li><li>Turns ambiguous requirements into a roadmap</li></ul>" },
+    { "text": "Preferred Knowledge, Skills and/or Abilities:", "content": "<li>Experience on an AI/ML platform team</li><li>Familiarity with MLOps practices</li><li>Exposure to LLMs and prompt engineering</li><li>Background as a data scientist or backend engineer</li><li>Clinical data literacy, such as EHR or claims data</li><li>Healthcare technology experience</li>" }
+  ],
+  "additionalPlain": "Northwind Health offers a hybrid schedule and generous benefits."
+}
