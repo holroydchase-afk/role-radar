@@ -76,7 +76,7 @@ All three repos are PUBLIC: `role-radar`, `pm-tools`, `studio-agents` (same GitH
 
 ## 2. Private docs (NOT in GitHub, NOT for any public repo)
 
-These live in the Role Radar project's shared folder (`/mnt/project-files/`). They hold personal career facts, application history, pay and recruiter data. **Atlas cannot read them through GitHub, and they must not be copied into a public repo.** If Atlas needs a fact from one, Chase (or a Role Radar thread) pastes only that fact, or exports a scrubbed excerpt for the portfolio.
+These live in the Role Radar project's shared folder (`/mnt/project-files/`). They hold personal career facts, application history, pay and recruiter data. **They must not be copied into a public repo.** Exception: the career master (`career-*.md` except per-application `career-apps-*`) and `refine/resume-rules.md` are synced to the PRIVATE repo `atlas-portfolio` (`facts/`) by `knowledge/claude/sync-career-facts.sh` after each merge pass, so Atlas reads them there. Atlas starts with `facts/career-master.md`. Everything else in this section stays private and unreadable to Atlas; if Atlas needs a fact from it, Chase (or a Role Radar thread) pastes only that fact.
 
 | Path (pattern) | What it holds | How we use it | Truth? | Mode |
 |---|---|---|---|---|
@@ -103,6 +103,6 @@ These live in the Role Radar project's shared folder (`/mnt/project-files/`). Th
 
 ## 3. Flags
 
-1. **The career master is not on GitHub.** The facts Atlas most needs for the portfolio (impacts, stories, positioning) are private. This is on purpose: the repos are public. A scrubbed public excerpt (no employer-internal numbers Chase has not approved, no application data) can be added later on Chase's say-so.
+1. **The career master lives in the private repo `atlas-portfolio`, not in the three public repos.** It is a mirror of the files in section 2 (resync after every merge pass; the mirror is never edited there). Never copy it into a public repo, page or demo; publish only reworded summaries checked against `facts/career-rules-honesty.md`. Applications, salary asks, Gmail and LinkedIn exports are NOT synced.
 2. **Public rules still apply to Atlas's output.** Portfolio copy must pass the honesty rules in section 2 (for example no hedged metrics, no unconfirmed claims); `positioning` checks copy against the public claims register above.
 3. **The portfolio site repo is not attached to this project**, so this index cannot link it.
