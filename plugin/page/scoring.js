@@ -36,6 +36,17 @@ var RoleRadarScoring = (() => {
     valuesFitOf: () => valuesFitOf,
     workplaceOf: () => workplaceOf
   });
+
+  // src/requirements.ts
+  function preferredBonus(hits, spec) {
+    const b = spec && spec.preferred_bonus;
+    if (!b || typeof b !== "object") return 0;
+    const n = Array.isArray(hits) ? hits.length : 0;
+    const per = Number(b.per_hit) || 0, max = b.max == null || b.max === "" ? Infinity : Number(b.max);
+    return Math.max(0, Math.min(n * per, isFinite(max) ? max : Infinity));
+  }
+
+  // src/scoring.ts
   var DREAM_KINDS = ["mission", "health", "ai_lab", "applied_ai"];
   var FIT_POINTS = { strong: 35, maybe: 20, stretch: 5 };
   var SECTOR_POINTS_PER_WEIGHT = 15;
@@ -208,7 +219,8 @@ var RoleRadarScoring = (() => {
       dream: dream ? Number(spec.dream_roles.bonus ?? DREAM_BONUS) || 0 : 0,
       stage: lc(job.companyStage) === "startup" ? Number(spec.company_stage && spec.company_stage.startup_penalty) || 0 : 0
     };
-    const raw = parts.sector + parts.fit + parts.culture + parts.comp + parts.values + parts.dream + parts.stage;
+    if (spec.preferred_bonus) parts.preferred = preferredBonus(arr(job.preferredHits), spec);
+    const raw = parts.sector + parts.fit + parts.culture + parts.comp + parts.values + parts.dream + parts.stage + (parts.preferred || 0);
     return { score: clamp(raw), raw, parts, sector, culture, valuesHit: values, dream };
   }
   var VALUES_BY_WEIGHT = { 3: "great", 2: "good", 1: "neutral", 0: "no" };
