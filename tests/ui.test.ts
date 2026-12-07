@@ -618,7 +618,7 @@ test("public demo works with the CDN blocked: js-yaml is inlined (RR-P2-9)", asy
   const installed = JSON.parse(readFileSync(new URL("../node_modules/js-yaml/package.json", import.meta.url), "utf8")).version;
   assert.equal(installed, pinned);
   const v = pinned.replace(/\./g, "\\.");
-  assert.match(html, new RegExp(`<script>/\\*! js-yaml ${v} https://github\\.com/nodeca/js-yaml @license MIT \\*/\\n!function`));
+  assert.match(html, new RegExp(`<script>/\\*! js-yaml ${v} https://github\\.com/nodeca/js-yaml @license MIT \\*/\\n(?:!function|\\(function)`));
   const { page, errors } = await openDemo({ html, blockYaml: true });
   await openTab(page, "criteria");
   assert.ok((await page.locator("#digestPreview li").count()) > 0);

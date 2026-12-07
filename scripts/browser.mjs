@@ -7,7 +7,7 @@ import { buildDemo } from "./build-demo.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const nm = (p) => join(root, "node_modules", p);
-const yamlJs = () => readFileSync(nm("js-yaml/dist/js-yaml.min.js"), "utf8");
+const yamlJs = () => readFileSync(nm("js-yaml/dist/browser/js-yaml.umd.min.js"), "utf8");
 
 const FACES = [
   ["Atkinson Hyperlegible Next", "atkinson-hyperlegible-next", [400, 500, 600]],

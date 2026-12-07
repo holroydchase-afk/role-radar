@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { chromium } from "playwright";
 import type { Browser, Page } from "playwright";
-import yaml from "js-yaml";
+import * as yaml from "js-yaml";
 import { buildDemo } from "../scripts/build-demo.mjs";
 import { openDemo as open, openTab } from "../scripts/browser.mjs";
 
@@ -32,7 +32,7 @@ async function openAt(seed: Record<string, any>, now: string | number) {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.clock.setFixedTime(new Date(now));
-  await page.route("https://cdnjs.cloudflare.com/**", (r) => r.fulfill({ contentType: "text/javascript", body: read("node_modules/js-yaml/dist/js-yaml.min.js") }));
+  await page.route("https://cdnjs.cloudflare.com/**", (r) => r.fulfill({ contentType: "text/javascript", body: read("node_modules/js-yaml/dist/browser/js-yaml.umd.min.js") }));
   await page.route("https://fonts.googleapis.com/**", (r) => r.fulfill({ contentType: "text/css", body: "" }));
   await page.goto("file://" + out);
   await page.waitForFunction(() => /^Scan\b/.test(document.querySelector("#scanLine")?.textContent || ""));

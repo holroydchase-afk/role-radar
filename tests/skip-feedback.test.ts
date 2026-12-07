@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import yaml from "js-yaml";
+import * as yaml from "js-yaml";
 
 import * as SF from "../src/skip-feedback.ts";
 const text = readFileSync(new URL("../criteria.yaml", import.meta.url), "utf8");
