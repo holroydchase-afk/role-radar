@@ -9,7 +9,7 @@ import type { Llm } from "./llm.ts";
 import { createTracker } from "./tracker.ts";
 import { createTools } from "./tools.ts";
 import { runAgent } from "./loop.ts";
-import yaml from "js-yaml";
+import * as yaml from "js-yaml";
 
 export const EVAL_DEFAULT_CAP_USD = 5;
 

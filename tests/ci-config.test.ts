@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import yaml from "js-yaml";
+import * as yaml from "js-yaml";
 
 type Step = { run?: string; uses?: string; name?: string; with?: Record<string, string>; "continue-on-error"?: boolean };
 type Job = { steps?: Step[]; needs?: string | string[]; if?: string };

@@ -2,7 +2,7 @@
 // The approval flag for "sent" is set here, in `approve`, and nowhere else. The model never gets a path to it.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import yaml from "js-yaml";
+import * as yaml from "js-yaml";
 import { PRICES, REPO_ROOT, assertOutsideRepo } from "./config.ts";
 import { createHarness } from "./harness.ts";
 import { anthropicLlm } from "./llm.ts";

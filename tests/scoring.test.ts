@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import yaml from "js-yaml";
+import * as yaml from "js-yaml";
 
 import * as S from "../src/scoring.ts";
 const spec = yaml.load(readFileSync(new URL("../criteria.yaml", import.meta.url), "utf8"));
