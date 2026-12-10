@@ -45,3 +45,25 @@ Building Blocks source column: **BB** = comes from Building Blocks, **copy** = c
 5. **Hand-made `role="slider"`** (pay range) has its own keyboard and drag code. Worth testing on a real iPhone with VoiceOver; UX-R9 in HANDOFF is still open for exactly that.
 6. **Amber is gone** (no equivalent in the system), so "due" and "maybe" are ink words; a shared status-colour rule would help here.
 7. **Not verified:** I read the page source only. I did not run the page or open the live artifact, and the Building Blocks repo was not readable from this session, so the "own" calls are unchecked against it.
+
+## Part 2: design collaboration tools (Chase, Dec 10)
+
+Chase's second ask: list the small tools Claude has built so he and Claude can tune a UI together (his examples: a slider that changes the air between elements, a control that changes background colours across five mocks at once). These are working tools for design reviews, not controls in the product, so they are separate from the table above. The shared base could use them as the "physical UI" for trying values on real controls.
+
+**Searched:** this repo, pm-tools, studio-agents and atlas-portfolio (source, docs, `HANDOFF.md`), and the project's shared folder. **Not found anywhere I can read: the "air between" spacing slider and the one-control-recolours-five-mocks page.** They are probably Hearth-project artifacts, which this session cannot open. Whoever owns Hearth should confirm their names and where they live.
+
+What does exist, taken from pm-tools `docs/ANCILLARY-TOOLS.md` (second-hand: I did not open any of these artifacts):
+
+| Tool | What it lets Chase and Claude tune together | Where it lives | State |
+|---|---|---|---|
+| Live color tester (Paper Color Tester, Paper White Picker) | Swatches plus a hex box recolour a mock screen live | Artifacts in the Hearth project | Works, tied to Hearth |
+| Cut-Open Palettes | Builds an app palette from a cut fruit; editable hex, light and dark, readability checks, CSS and JSON export | Artifact in the Hearth project | Done, 9 presets |
+| Fruit theme tester (Avocado Evolved) | Each fruit layer maps to a UI role | Artifact in the Hearth project | Done |
+| Screen option tester (Share Screen Tester) | Compares 3 layout options live on one page | Artifact in the Hearth project | Done |
+| Font picker (Hearth Font Choices) | Compares fonts side by side | Artifact in the Hearth project | Static |
+| Glass bar mock | Tab bar that looks like iOS 26 glass | `hearth` repo, web demo | Live in the demo |
+| ux-shots and ux-rules | Screenshots a UI at set sizes and checks it against the design rules | `studio-agents/tools`, copied into Hearth | In use |
+
+In Role Radar itself there is no tuning tool. The nearest things are one-off scripts: the RR-DS restyle script and before/after screenshots for light, dark, phone and laptop (project folder `role-radar/design-preview/`, private, not in this repo) and the review screenshots in `docs/screenshots/`.
+
+**What this suggests for the shared base:** each control in the table could expose its tunable values (spacing, colour roles, size) as parameters, and one preview page could drive all of them across several mocks. The pay range slider (#13) and the segmented controls (#4, #16) are the best first candidates. This is a suggestion only; nothing is built.
