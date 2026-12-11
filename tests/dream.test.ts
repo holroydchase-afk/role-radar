@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { chromium } from "playwright";
 import type { Browser } from "playwright";
-import yamlLib from "js-yaml";
+import * as yamlLib from "js-yaml";
 import * as S from "../src/scoring.ts";
 import { openDemo as open } from "../scripts/browser.mjs";
 
