@@ -21,13 +21,13 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
-    "js-yaml": "5.5.1"
+    "js-yaml": "5.6.0"
   },
   "devDependencies": {
     "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "esbuild": "0.28.2",
-    "playwright": "1.65.2",
+    "playwright": "1.66.0",
     "typescript": "7.0.2"
   }
 }
